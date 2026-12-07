@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}
+:root{--gold:#b49a62;--ink:#303030;--paper:#f7f6f3;--line:#dfddd7}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif}
+main{max-width:680px;margin:auto;padding:0 25px}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:2px}
+.brand{display:flex;align-items:center;gap:10px}
+.gold{color:var(--gold)}
+.year{letter-spacing:1px;color:#777}
+.hero{text-align:center;padding:65px 0 40px}
+.tree{width:87px;height:108px;margin:auto}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#84734e}
+h1,h2{font-family:Georgia,serif;font-weight:400}
+h1{font-size:clamp(42px,8vw,70px);letter-spacing:-2.5px;line-height:1.08;margin:22px 0}
+h1 i{font-weight:400}
+h2{font-size:34px;letter-spacing:-1px;margin:14px 0}
+p{font-size:15px;line-height:1.9;color:#666}
+button{font:inherit;cursor:pointer}
+.primary{border:1px solid #303030;background:#303030;color:#fff;border-radius:5px;padding:14px 25px;font-size:13px;margin:14px 0;transition:.2s}
+.primary:hover{background:#49443a;border-color:var(--gold)}
+.divider{display:flex;align-items:center;gap:16px;color:var(--gold);font-size:17px;margin:24px 0}
+.divider:before,.divider:after{content:"";height:1px;background:var(--line);flex:1}
+.section{padding:35px 0}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:4px;padding:36px 30px;text-align:center;box-shadow:0 8px 30px #00000005}
+.card:before{content:"";position:absolute;left:calc(50% - 22px);top:0;width:44px;height:2px;background:var(--gold)}
+.envelope{width:78px;height:57px;margin:10px auto 28px;position:relative;border:1px solid #aea89b;border-radius:3px;overflow:hidden;background:#f2f0eb}
+.envelope:after{content:"";position:absolute;left:11px;top:-30px;width:53px;height:53px;border-right:1px solid #aea89b;border-bottom:1px solid #aea89b;transform:rotate(45deg);background:#f2f0eb}
+.seal{position:absolute;z-index:2;top:23px;left:28px;width:21px;height:21px;border-radius:50%;background:var(--gold);color:white;display:grid;place-items:center;font-size:13px}
+#letter{display:none;text-align:left;animation:appear .8s ease}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.video{aspect-ratio:16/9;background:#2e2e2c;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;position:relative;overflow:hidden;margin-top:24px}
+.video:before{content:"";position:absolute;inset:11px;border:1px solid #b49a6244;pointer-events:none}
+.play{height:58px;width:58px;border:1px solid var(--gold);border-radius:100%;display:grid;place-items:center;background:transparent;color:#d4c19a;font-size:18px}
+.video span{font-size:12px;color:#c6c2b8;margin-top:15px;letter-spacing:1px}
+video{width:100%;height:100%;object-fit:contain;background:#222;z-index:1}
+.upload{background:transparent;border:1px solid #ccc;border-radius:4px;padding:9px 15px;color:#555;font-size:12px;margin-top:12px}
+.wishes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:25px 0}
+.wish{background:transparent;border:1px solid var(--line);min-height:120px;padding:15px 7px;border-radius:4px;color:#444;transition:.3s}
+.wish:hover,.wish.selected{background:#b49a6210;border-color:var(--gold)}
+.wish b{display:block;font-size:26px;font-weight:400;margin-bottom:13px;color:var(--gold)}
+.wish small{font-size:12px}
+#reveal{min-height:75px;text-align:center;font-family:Georgia,serif;font-size:20px;line-height:1.5;padding:0 10px}
+.closing{text-align:center;padding:60px 10px}
+.bigyear{font:400 clamp(75px,15vw,110px) Georgia,serif;letter-spacing:-5px;color:#3b3b3b;margin:10px 0}
+footer{border-top:1px solid var(--line);padding:24px 0;display:flex;justify-content:space-between;color:#777;font-size:11px}
+.snow{position:fixed;border-radius:50%;background:#aaa;opacity:.2;top:-10px;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh) translateX(35px)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<span class="brand"><span class="gold">✳</span> DECEMBER NOTES</span>
+<span class="year">2026 — 2027</span>
+</header>
+
+<section class="hero">
+<svg class="tree" viewBox="0 0 80 100" fill="none" stroke="#494949" stroke-width="1.1">
+<g stroke="#b49a62">
+<path d="M40 0v16M32 8h16M35 3l10 10M45 3L35 13"/>
+</g>
+<path d="M40 19L22 44h10L14 65h13L7 87h66L53 65h13L48 44h10Z"/>
+<path d="M36 87v10h8V87"/>
+<g fill="#b49a62" stroke="none">
+<circle cx="38" cy="35" r="2"/><circle cx="30" cy="57" r="2"/><circle cx="48" cy="53" r="2"/><circle cx="43" cy="74" r="2"/><circle cx="22" cy="78" r="2"/>
+</g>
+</svg>
+<div class="eyebrow" style="margin-top:24px">A little year-end greeting</div>
+<h1>Merry Christmas<br><i>& Happy New Year<span class="gold">.</span></i></h1>
+<p>Before the year comes to an end,<br>there are a few things I'd like to wish you.</p>
+<button class="primary" onclick="document.getElementById('greeting').scrollIntoView()">Read your greeting</button>
+</section>
+
+<div class="divider">✧</div>
+
+<section class="section" id="greeting">
+<div class="card">
+<div id="closed">
+<div class="envelope"><div class="seal">✧</div></div>
+<div class="eyebrow">A short note</div>
+<h2>A few words for you.</h2>
+<p>Nothing fancy. Just something I wanted to say.</p>
+<button class="primary" onclick="document.getElementById('closed').style.display='none';document.getElementById('letter').style.display='block'">Open the letter</button>
+</div>
+<div id="letter">
+<div class="eyebrow">December 2026</div>
+<h2>Hey,</h2>
+<p>As another year comes to an end, I hope you take a moment to appreciate how far you've come.</p>
+<p>Whatever this year has been like for you, I hope Christmas gives you a little time to rest, enjoy the small things, and be around the people who make you feel at home.</p>
+<p>For the coming year, I hope life brings you good health, peaceful days, plenty of laughter, and more reasons to be proud of yourself.</p>
+<p>I'm glad I got to know you this year.</p>
+<p>Merry Christmas, and happy New Year.</p>
+<p style="font-family:Georgia,serif;font-style:italic;color:#333">Take care, always.</p>
+<div style="color:#b49a62;font-size:24px;margin-top:24px">✧</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="eyebrow">A little something to watch</div>
+<h2>Before the year ends.</h2>
+<p>Some things are better said in a video.</p>
+<div class="video" id="videoBox">
+<button class="play" aria-label="Select a video" onclick="document.getElementById('file').click()">▶</button>
+<span>Video greeting</span>
+</div>
+<input type="file" id="file" accept="video/*" hidden onchange="loadVideo(this)">
+<button class="upload" onclick="document.getElementById('file').click()">Add a video for the preview</button>
+</section>
+
+<div class="divider">✧</div>
+
+<section class="section" style="text-align:center">
+<div class="eyebrow">For the year ahead</div>
+<h2>Three little wishes.</h2>
+<p>Tap each one to open it.</p>
+<div class="wishes">
+<button class="wish" onclick="wish(this,0)"><b>☼</b><small>Peace</small></button>
+<button class="wish" onclick="wish(this,1)"><b>✧</b><small>Happiness</small></button>
+<button class="wish" onclick="wish(this,2)"><b>❋</b><small>Growth</small></button>
+</div>
+<div id="reveal">A few things I hope the new year brings you.</div>
+</section>
+
+<section class="closing">
+<div class="gold" style="font-size:25px;margin-bottom:25px">✧</div>
+<div class="eyebrow">Here's to a good</div>
+<div class="bigyear">2027<span class="gold">.</span></div>
+<div style="width:38px;height:1px;background:#b49a62;margin:24px auto"></div>
+<p>May it be a good year for you.<br>In all the little ways that matter.</p>
+</section>
+
+<footer><span>Made with care.</span><span>December 2026</span></footer>
+</main>
+
+<script>
+function wish(el,i){
+const messages=[
+'May you find peace, even on the busiest days.',
+'May there be more little moments that make you genuinely happy.',
+'May you grow at your own pace and feel proud of the person you are becoming.'
+];
+document.querySelectorAll('.wish').forEach(x=>x.classList.remove('selected'));
+el.classList.add('selected');
+document.getElementById('reveal').textContent=messages[i];
+}
+let videoUrl;
+function loadVideo(input){
+if(!input.files.length)return;
+if(videoUrl)URL.revokeObjectURL(videoUrl);
+videoUrl=URL.createObjectURL(input.files[0]);
+const v=document.createElement('video');
+v.src=videoUrl;
+v.controls=true;
+v.playsInline=true;
+document.getElementById('videoBox').replaceChildren(v);
+}
+for(let i=0;i<25;i++){
+let s=document.createElement('div');
+s.className='snow';
+let size=2+Math.random()*3;
+s.style.cssText=`left:${Math.random()*100}%;width:${size}px;height:${size}px;animation-duration:${12+Math.random()*18}s;animation-delay:-${Math.random()*25}s;${i%5===0?'background:#b49a62':''}`;
+document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
