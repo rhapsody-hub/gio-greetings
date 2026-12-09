@@ -1,173 +1,618 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>December Notes</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 *{box-sizing:border-box}
-:root{--gold:#b49a62;--ink:#303030;--paper:#f7f6f3;--line:#dfddd7}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif}
-main{max-width:680px;margin:auto;padding:0 25px}
-header{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:2px}
-.brand{display:flex;align-items:center;gap:10px}
+:root{--gold:#b49a62;--paper:#f7f6f3;--ink:#303030;--line:#dfddd7}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:var(--paper);color:var(--ink);font-family:Arial,sans-serif}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,p{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-1.5px}
+h1{font-size:clamp(32px,7.5vw,64px);line-height:1.1}
+h2{font-size:clamp(27px,5vw,42px);line-height:1.15}
+p{font-size:clamp(14px,2vw,16px);line-height:1.75;color:#666}
 .gold{color:var(--gold)}
-.year{letter-spacing:1px;color:#777}
-.hero{text-align:center;padding:65px 0 40px}
-.tree{width:87px;height:108px;margin:auto}
-.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#84734e}
-h1,h2{font-family:Georgia,serif;font-weight:400}
-h1{font-size:clamp(42px,8vw,70px);letter-spacing:-2.5px;line-height:1.08;margin:22px 0}
-h1 i{font-weight:400}
-h2{font-size:34px;letter-spacing:-1px;margin:14px 0}
-p{font-size:15px;line-height:1.9;color:#666}
-button{font:inherit;cursor:pointer}
-.primary{border:1px solid #303030;background:#303030;color:#fff;border-radius:5px;padding:14px 25px;font-size:13px;margin:14px 0;transition:.2s}
+.label{font-size:10px;letter-spacing:2px;color:#84734e;text-transform:uppercase}
+#app{height:100vh;height:100dvh;max-width:720px;margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:env(safe-area-inset-top,0px) 28px env(safe-area-inset-bottom,0px)}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);font-size:10px;letter-spacing:1.7px}
+main{min-height:0;min-width:0;position:relative}
+.scene{position:absolute;inset:0;display:none;overflow:hidden}
+.scene.active{display:grid;place-items:center;animation:enter .6s ease both}
+@keyframes enter{from{opacity:0}to{opacity:1}}
+.content{position:absolute;left:50%;top:50%;width:100%;max-width:500px;transform:translate(-50%,-50%) scale(var(--fit,1));transform-origin:center;text-align:center;display:flex;flex-direction:column;align-items:center}
+.primary{background:#303030;color:#fff;border:1px solid #303030;border-radius:5px;padding:12px 26px;min-width:150px;min-height:44px;font-size:14px;transition:.25s}
 .primary:hover{background:#49443a;border-color:var(--gold)}
-.divider{display:flex;align-items:center;gap:16px;color:var(--gold);font-size:17px;margin:24px 0}
-.divider:before,.divider:after{content:"";height:1px;background:var(--line);flex:1}
-.section{padding:35px 0}
-.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:4px;padding:36px 30px;text-align:center;box-shadow:0 8px 30px #00000005}
-.card:before{content:"";position:absolute;left:calc(50% - 22px);top:0;width:44px;height:2px;background:var(--gold)}
-.envelope{width:78px;height:57px;margin:10px auto 28px;position:relative;border:1px solid #aea89b;border-radius:3px;overflow:hidden;background:#f2f0eb}
-.envelope:after{content:"";position:absolute;left:11px;top:-30px;width:53px;height:53px;border-right:1px solid #aea89b;border-bottom:1px solid #aea89b;transform:rotate(45deg);background:#f2f0eb}
-.seal{position:absolute;z-index:2;top:23px;left:28px;width:21px;height:21px;border-radius:50%;background:var(--gold);color:white;display:grid;place-items:center;font-size:13px}
-#letter{display:none;text-align:left;animation:appear .8s ease}
-@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.video{aspect-ratio:16/9;background:#2e2e2c;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;position:relative;overflow:hidden;margin-top:24px}
-.video:before{content:"";position:absolute;inset:11px;border:1px solid #b49a6244;pointer-events:none}
-.play{height:58px;width:58px;border:1px solid var(--gold);border-radius:100%;display:grid;place-items:center;background:transparent;color:#d4c19a;font-size:18px}
-.video span{font-size:12px;color:#c6c2b8;margin-top:15px;letter-spacing:1px}
-video{width:100%;height:100%;object-fit:contain;background:#222;z-index:1}
-.upload{background:transparent;border:1px solid #ccc;border-radius:4px;padding:9px 15px;color:#555;font-size:12px;margin-top:12px}
-.wishes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:25px 0}
-.wish{background:transparent;border:1px solid var(--line);min-height:120px;padding:15px 7px;border-radius:4px;color:#444;transition:.3s}
-.wish:hover,.wish.selected{background:#b49a6210;border-color:var(--gold)}
-.wish b{display:block;font-size:26px;font-weight:400;margin-bottom:13px;color:var(--gold)}
+.actions{display:flex;align-items:center;justify-content:center;min-height:44px}
+
+/* Individual chapter compositions */
+.hero-content{gap:20px}
+.hero-content .actions{margin-top:5px}
+.hero-content p{margin-top:3px}
+.tree{width:82px;height:103px;display:block}
+.envelope-content{gap:17px}
+.envelope-content .actions{margin-top:8px}
+.letter-content{gap:22px}
+.video-content{gap:13px}
+.video-content .actions{margin-top:9px}
+.wishes-content{gap:16px}
+.wishes-content .actions{margin-top:2px}
+.final-content{gap:18px}
+.final-content .actions{margin-top:6px}
+
+footer{position:relative;padding:16px 0;border-top:1px solid var(--line);text-align:center;background:var(--paper);z-index:10}
+.steps{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:10px}
+.dot{width:6px;height:6px;border-radius:50%;background:#d5d3ce;transition:.3s}
+.dot.current{background:var(--gold);width:18px;border-radius:6px}
+.dot.completed{background:#b49a6277}
+#chapter{font-size:11px;color:#8c8983;letter-spacing:1px;line-height:16px}
+#backEdge{position:fixed;left:0;top:50%;transform:translateY(-50%);width:32px;height:100px;background:none;border:0;display:none;place-items:center;z-index:20;color:#a19c90}
+#backEdge.active{display:grid}
+#backEdge svg{width:16px;height:23px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#backEdge:hover{color:var(--ink)}
+#opening{position:fixed;inset:0;display:grid;place-items:center;background:var(--paper);z-index:100;transition:opacity .8s,visibility .8s}
+#opening.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.typed{font:400 clamp(38px,9vw,58px) Georgia,serif;letter-spacing:-2px}
+.cursor{display:inline-block;height:.85em;width:1px;background:var(--gold);margin-left:7px;animation:blink .8s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+#heroTree,#heroLabel,#heroTitle,#heroText{opacity:0}
+#heroTree.show,#heroLabel.show,#heroTitle.show,#heroText.show{animation:reveal 1.2s both}
+@keyframes reveal{from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}
+#app.loading #heroTree .tree-body{stroke-dasharray:500;stroke-dashoffset:500;animation:draw 2.5s ease forwards}
+#app.loading #heroTree .tree-star{animation:reveal .8s both}
+#app.loading #heroTree .tree-ornaments{animation:reveal .8s 1.8s both}
+@keyframes draw{to{stroke-dashoffset:0}}
+#beginArea{display:grid;place-items:center;height:53px}
+#beginArea>*{grid-area:1/1}
+#loadingProgress{transition:opacity .5s;text-align:center}
+#loadingProgress.hidden{opacity:0;pointer-events:none}
+.loading-line{height:1px;width:105px;background:var(--line);margin:0 auto 12px;overflow:hidden}
+.loading-line i{display:block;width:0;height:100%;background:var(--gold)}
+.loading-line.running i{animation:fill 4s linear forwards}
+@keyframes fill{to{width:100%}}
+.loading-caption{font-size:11px;letter-spacing:1px;color:#9a895f}
+#beginButton{visibility:hidden;opacity:0;transform:translateY(5px);transition:.8s}
+#beginButton.ready{visibility:visible;opacity:1;transform:translateY(0)}
+.envelope{width:112px;height:80px;position:relative;border:1px solid #a9a59b;background:#eeece7;cursor:pointer;transition:.3s;border-radius:3px;margin-bottom:7px}
+.envelope:hover{transform:translateY(-4px)}
+.envelope:before{content:"";position:absolute;left:0;top:0;width:100%;height:63%;background:#f8f7f4;clip-path:polygon(0 0,100% 0,50% 100%)}
+.envelope:after{content:"";position:absolute;inset:0;background:linear-gradient(35deg,transparent 49.5%,#bdb7aa 50%,transparent 50.5%) left bottom/50% 70% no-repeat,linear-gradient(-35deg,transparent 49.5%,#bdb7aa 50%,transparent 50.5%) right bottom/50% 70% no-repeat}
+.seal{position:absolute;left:50%;top:35px;transform:translateX(-50%);z-index:2;width:28px;height:28px;background:var(--gold);border-radius:50%;color:white;display:grid;place-items:center}
+.letter{width:100%;background:white;border:1px solid var(--line);border-top:2px solid var(--gold);text-align:left;padding:clamp(16px,4vw,28px);border-radius:3px;box-shadow:0 8px 25px #00000006;display:flex;flex-direction:column;gap:14px}
+.letter h2{font-size:28px}
+.letter p{font-size:15px;line-height:1.7}
+
+/* True 16:9 video — width constrained before height */
+.video{width:min(100%,500px,56dvh);aspect-ratio:16/9;flex-shrink:0;background:#2e2e2c;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;margin:7px 0}
+.video:before{content:"";position:absolute;inset:10px;border:1px solid #b49a6255;pointer-events:none}
+.play{width:50px;height:50px;border:1px solid var(--gold);border-radius:50%;background:none;color:#d4c19a;font-size:17px;display:grid;place-items:center;flex-shrink:0}
+.video span{font-size:12px;color:#c9c4b9;margin-top:13px}
+video{height:100%;width:100%;object-fit:contain;position:absolute;inset:0;z-index:2}
+.video-status{font-size:12px;color:#888;min-height:0}
+.video-status:empty{display:none}
+
+.wish-cards{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:3px}
+.wish{border:1px solid var(--line);background:none;padding:17px 3px;border-radius:4px;color:#444;transition:.3s}
+.wish b{display:block;font-size:26px;color:var(--gold);font-weight:400;margin-bottom:10px}
 .wish small{font-size:12px}
-#reveal{min-height:75px;text-align:center;font-family:Georgia,serif;font-size:20px;line-height:1.5;padding:0 10px}
-.closing{text-align:center;padding:60px 10px}
-.bigyear{font:400 clamp(75px,15vw,110px) Georgia,serif;letter-spacing:-5px;color:#3b3b3b;margin:10px 0}
-footer{border-top:1px solid var(--line);padding:24px 0;display:flex;justify-content:space-between;color:#777;font-size:11px}
-.snow{position:fixed;border-radius:50%;background:#aaa;opacity:.2;top:-10px;pointer-events:none;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(105vh) translateX(35px)}}
-@media(prefers-reduced-motion:reduce){.snow{display:none}html{scroll-behavior:auto}}
+.wish.selected{border-color:var(--gold);background:#b49a6210}
+#reveal{width:100%;min-height:85px;display:grid;place-items:center;padding:4px;font:400 clamp(17px,3vw,21px)/1.5 Georgia,serif}
+#reveal.pop{animation:reveal .5s ease}
+.bigyear{font:400 clamp(72px,20vw,126px)/1 Georgia,serif;letter-spacing:-5px}
+.line{height:1px;width:40px;background:var(--gold);margin:3px 0}
+/* A soft gold glow follows one existing detail in each chapter. */
+:root{
+  --glow-near:rgb(186 139 47 / .46);
+  --glow-far:rgb(212 171 82 / .28);
+}
+.tree,.cheers-icon{overflow:visible}
+.tree,.cheers-icon,.letter-glow,
+.wish.selected b,.wish-cards:not(:has(.wish.selected)) .wish:first-child b{
+  filter:drop-shadow(0 0 1.5px var(--glow-near))
+         drop-shadow(0 0 3px var(--glow-far));
+}
+.seal,.play,.cursor{
+  box-shadow:0 0 3px var(--glow-near),0 0 7px var(--glow-far);
+}
+.letter-edge-glow{position:relative}
+.letter-edge-glow::before{
+  content:"";
+  position:absolute;
+  inset:-2px 0 auto;
+  height:2px;
+  background:var(--gold);
+  border-radius:2px;
+  box-shadow:0 0 3px var(--glow-near),0 0 7px var(--glow-far);
+  pointer-events:none;
+}
+.cheers-icon{display:block}
+
+.cheers-icon{width:55px;height:55px;fill:none;stroke:var(--gold);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;margin-bottom:3px}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:200}
+.flake{position:absolute;top:-15px;background:#9e9b95;border-radius:50%;animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-15px)}50%{transform:translate3d(var(--drift),50vh,0)}100%{transform:translateY(105vh)}}
+
+@media(max-width:480px){
+#app{padding-left:30px;padding-right:25px}
+header{font-size:9px;letter-spacing:1.2px}
+h1{font-size:clamp(31px,9vw,42px)}
+.tree{width:73px;height:91px}
+.label{font-size:9px;letter-spacing:1.8px}
+#backEdge{width:28px}
+.letter p{font-size:14px}
+.hero-content{gap:18px}
+.final-content{gap:17px}
+}
+@media(max-height:700px){
+header{padding:13px 0}
+footer{padding:12px 0}
+.tree{width:60px;height:74px}
+h2{font-size:28px}
+.hero-content{gap:13px}
+.envelope-content{gap:13px}
+.letter-content{gap:17px}
+.video-content{gap:11px}
+.wishes-content{gap:12px}
+.final-content{gap:14px}
+.letter{gap:10px}
+.letter p{line-height:1.55}
+.bigyear{font-size:clamp(70px,18vw,106px)}
+.wish{padding:12px 3px}
+#reveal{min-height:67px}
+}
+@media(max-height:480px){
+header{padding:9px 0}
+footer{padding:8px 0}
+.steps{margin-bottom:6px}
+.tree{width:43px;height:54px}
+h1{font-size:30px}
+h2,.letter h2{font-size:24px}
+.hero-content{gap:9px}
+.envelope-content{gap:10px}
+.letter-content{gap:12px}
+.video-content{gap:8px}
+.wishes-content{gap:9px}
+.final-content{gap:10px}
+.bigyear{font-size:76px}
+.cheers-icon{width:38px;height:38px}
+.letter{gap:7px;padding:12px}
+.letter p{font-size:13px}
+.wish{padding:8px 3px}
+.play{width:36px;height:36px;font-size:13px}
+.video span{margin-top:7px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+#snow{display:none}
+*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}
+}
+/* Dark palette for the seven-chapter preview. */
+:root{
+  color-scheme:dark;
+  --paper:#191817;
+  --ink:#f3ece1;
+  --gold:#ddbf83;
+  --muted:#c3b8a7;
+  --line:#4b4136;
+  --glow-near:rgb(237 190 106 / .42);
+  --glow-far:rgb(223 165 76 / .24);
+}
+p{color:var(--muted)}
+.label,.loading-caption{color:var(--gold)}
+.primary{background:#d7ba82;border-color:#d7ba82;color:#241e17}
+.primary:hover{background:#ebcf99;border-color:#ebcf99}
+#chapter,#backEdge{color:var(--muted)}
+.dot{background:#62584b}
+.dot.completed{background:#9a825e}
+.dot.current{background:var(--gold)}
+.envelope{background:#352c24;border-color:#8a7659}
+.envelope:before{background:#4b3c2e}
+.envelope:after{
+  background:
+    linear-gradient(35deg,transparent 49.5%,#897459 50%,transparent 50.5%) left bottom/50% 70% no-repeat,
+    linear-gradient(-35deg,transparent 49.5%,#897459 50%,transparent 50.5%) right bottom/50% 70% no-repeat;
+}
+.seal{color:#241e17}
+.letter{background:#27221e;box-shadow:0 8px 25px #0004}
+.letter-signoff{color:var(--ink)}
+.video{background:#11100f}
+.video:before{border-color:#997d5080}
+.play,.video span{color:var(--gold)}
+.video-status{color:var(--muted)}
+.wish{color:var(--muted);background:#24201c}
+.wish:hover,.wish.selected{background:#332a20}
+.flake{background:#cdcbcc}
+#treeStar{stroke:var(--gold)}
+#treeBody{stroke:var(--ink)}
+#treeOrnaments{fill:var(--gold)}
+
+/* Soundtrack controls stay usable during the loading scene. */
+.header-details{display:flex;align-items:center;gap:12px}
+.music-toggle,.music-download{
+  color:var(--gold);
+  border:1px solid var(--line);
+  border-radius:5px;
+  background:transparent;
+}
+.music-toggle{padding:0 8px;min-height:32px;font-size:11px;letter-spacing:0}
+.music-toggle:disabled{cursor:default;opacity:.76}
+.music-download{padding:8px 14px;font-size:13px;line-height:1.35;text-decoration:none}
+.music-download-note{font-size:11px;color:var(--muted)}
+.music-toggle:hover:not(:disabled),.music-download:hover{border-color:var(--gold)}
+.music-download:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:360px){
+  .header-details{gap:6px}
+  .music-toggle{padding-inline:5px}
+}
 </style>
 </head>
 <body>
-<main>
-<header>
-<span class="brand"><span class="gold">✳</span> DECEMBER NOTES</span>
-<span class="year">2026 — 2027</span>
-</header>
-
-<section class="hero">
-<svg class="tree" viewBox="0 0 80 100" fill="none" stroke="#494949" stroke-width="1.1">
-<g stroke="#b49a62">
-<path d="M40 0v16M32 8h16M35 3l10 10M45 3L35 13"/>
-</g>
-<path d="M40 19L22 44h10L14 65h13L7 87h66L53 65h13L48 44h10Z"/>
-<path d="M36 87v10h8V87"/>
-<g fill="#b49a62" stroke="none">
-<circle cx="38" cy="35" r="2"/><circle cx="30" cy="57" r="2"/><circle cx="48" cy="53" r="2"/><circle cx="43" cy="74" r="2"/><circle cx="22" cy="78" r="2"/>
-</g>
+<div id="snow" aria-hidden="true"></div>
+<div id="opening"><div class="typed"><span id="typed"></span><span class="cursor"></span></div></div>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+<g id="treeStar" fill="none" stroke="#b49a62" stroke-width="1.2"><path d="M40 0v16M32 8h16M35 3l10 10M45 3L35 13"/></g>
+<g id="treeBody" fill="none" stroke="#494949" stroke-width="1.2" stroke-linejoin="round"><path d="M40 19L22 44h10L14 65h13L7 87h66L53 65h13L48 44h10ZM36 87v10h8V87"/></g>
+<g id="treeOrnaments" fill="#b49a62"><circle cx="38" cy="35" r="2"/><circle cx="30" cy="57" r="2"/><circle cx="48" cy="53" r="2"/><circle cx="43" cy="74" r="2"/><circle cx="22" cy="78" r="2"/></g>
+</defs>
 </svg>
-<div class="eyebrow" style="margin-top:24px">A little year-end greeting</div>
-<h1>Merry Christmas<br><i>& Happy New Year<span class="gold">.</span></i></h1>
-<p>Before the year comes to an end,<br>there are a few things I'd like to wish you.</p>
-<button class="primary" onclick="document.getElementById('greeting').scrollIntoView()">Read your greeting</button>
+
+<button id="backEdge" aria-label="Previous chapter" onclick="go(page-1)">
+<svg viewBox="0 0 18 24"><path d="M12 5L5 12l7 7"/></svg>
+</button>
+
+<audio id="backgroundMusic" src="Quiet%20Christmas.mp3" preload="auto" loop></audio>
+<div id="app" class="loading">
+<header><span><span class="gold">✧</span> DECEMBER NOTES</span><div class="header-details"><button id="musicToggle" class="music-toggle" type="button" hidden>Play music</button><span>2026 — 2027</span></div></header>
+
+<main id="main" inert>
+<section class="scene active">
+<div class="content hero-content">
+<div id="heroTree">
+<svg class="tree" viewBox="0 0 80 100"><use class="tree-star" href="#treeStar"/><use class="tree-body" href="#treeBody"/><use class="tree-ornaments" href="#treeOrnaments"/></svg>
+</div>
+<div class="label" id="heroLabel">A little year-end greeting</div>
+<h1 id="heroTitle">Merry Christmas<br><i>& Happy New Year<span class="gold">.</span></i></h1>
+<p id="heroText">Before the year comes to an end,<br>there are a few things I'd like to wish you.</p>
+<div class="actions" id="beginArea">
+<div id="loadingProgress"><div class="loading-line" id="loadingLine"><i></i></div><div class="loading-caption">A moment to slow down...</div></div>
+<button class="primary" id="beginButton" onclick="go(1)" disabled>Let's begin</button>
+</div>
+</div>
 </section>
 
-<div class="divider">✧</div>
-
-<section class="section" id="greeting">
-<div class="card">
-<div id="closed">
-<div class="envelope"><div class="seal">✧</div></div>
-<div class="eyebrow">A short note</div>
+<section class="scene">
+<div class="content envelope-content">
+<button class="envelope" aria-label="Open the letter" onclick="go(2)"><span class="seal">✧</span></button>
+<div class="label">A short note</div>
 <h2>A few words for you.</h2>
-<p>Nothing fancy. Just something I wanted to say.</p>
-<button class="primary" onclick="document.getElementById('closed').style.display='none';document.getElementById('letter').style.display='block'">Open the letter</button>
+<p>Nothing fancy.<br>Just something I wanted to say.</p>
+<div class="actions"><button class="primary" onclick="go(2)">Open the letter</button></div>
 </div>
-<div id="letter">
-<div class="eyebrow">December 2026</div>
-<h2>Hey,</h2>
+</section>
+
+<section class="scene">
+<div class="content letter-content">
+<div class="letter">
+<div class="label">December 2026</div>
+<h2>Hey, Gio.</h2>
 <p>As another year comes to an end, I hope you take a moment to appreciate how far you've come.</p>
 <p>Whatever this year has been like for you, I hope Christmas gives you a little time to rest, enjoy the small things, and be around the people who make you feel at home.</p>
-<p>For the coming year, I hope life brings you good health, peaceful days, plenty of laughter, and more reasons to be proud of yourself.</p>
-<p>I'm glad I got to know you this year.</p>
-<p>Merry Christmas, and happy New Year.</p>
-<p style="font-family:Georgia,serif;font-style:italic;color:#333">Take care, always.</p>
-<div style="color:#b49a62;font-size:24px;margin-top:24px">✧</div>
+<div class="gold letter-glow" style="font-size:22px">✧</div>
 </div>
+<div class="actions"><button class="primary" onclick="go(3)">Continue reading</button></div>
 </div>
 </section>
 
-<section class="section">
-<div class="eyebrow">A little something to watch</div>
+<section class="scene">
+<div class="content letter-content">
+<div class="letter letter-edge-glow">
+<div class="label">December 2026</div>
+<h2>For the year ahead.</h2>
+<p>I'm glad I got to know you this year.</p>
+<p>For the coming year, I hope life brings you good health, peaceful days, plenty of laughter, and more reasons to be proud of yourself.</p>
+<p>Merry Christmas, and happy New Year.</p>
+<p class="letter-signoff" style="font-family:Georgia,serif;font-style:italic">Take care, always.</p>
+<div class="gold" style="font-size:22px">✧</div>
+</div>
+<div class="actions"><button class="primary" onclick="go(4)">Continue</button></div>
+</div>
+</section>
+
+<section class="scene">
+<div class="content video-content">
+<div class="label">A little something to watch</div>
 <h2>Before the year ends.</h2>
 <p>Some things are better said in a video.</p>
 <div class="video" id="videoBox">
-<button class="play" aria-label="Select a video" onclick="document.getElementById('file').click()">▶</button>
+<button class="play" aria-label="Play video greeting" onclick="playGreeting()">▶</button>
 <span>Video greeting</span>
 </div>
-<input type="file" id="file" accept="video/*" hidden onchange="loadVideo(this)">
-<button class="upload" onclick="document.getElementById('file').click()">Add a video for the preview</button>
+<p id="videoStatus" class="video-status" aria-live="polite"></p>
+<a class="music-download" href="Quiet%20Christmas.mp3" download="Quiet Christmas.mp3">Download the Background Music<br><span class="music-download-note">(in case you love it)</span></a>
+<div class="actions"><button class="primary" onclick="go(5)">Continue</button></div>
+</div>
 </section>
 
-<div class="divider">✧</div>
-
-<section class="section" style="text-align:center">
-<div class="eyebrow">For the year ahead</div>
+<section class="scene">
+<div class="content wishes-content">
+<div class="label">For the year ahead</div>
 <h2>Three little wishes.</h2>
 <p>Tap each one to open it.</p>
-<div class="wishes">
+<div class="wish-cards">
 <button class="wish" onclick="wish(this,0)"><b>☼</b><small>Peace</small></button>
 <button class="wish" onclick="wish(this,1)"><b>✧</b><small>Happiness</small></button>
 <button class="wish" onclick="wish(this,2)"><b>❋</b><small>Growth</small></button>
 </div>
-<div id="reveal">A few things I hope the new year brings you.</div>
+<div id="reveal" aria-live="polite">A few things I hope the new year brings you.</div>
+<div class="actions"><button class="primary" onclick="go(6)">One last thing</button></div>
+</div>
 </section>
 
-<section class="closing">
-<div class="gold" style="font-size:25px;margin-bottom:25px">✧</div>
-<div class="eyebrow">Here's to a good</div>
+<section class="scene">
+<div class="content final-content">
+
+<svg class="cheers-icon" viewBox="0 0 64 64" aria-label="Two cheering glasses">
+<g transform="rotate(-23 22 30)">
+<path d="M13 10h18l-2 17c-.5 5-3 8-7 8s-6.5-3-7-8z"/>
+<path d="M15 22h14M22 35v18M15 54h14"/>
+<circle cx="22" cy="27" r="1"/>
+</g>
+<g transform="rotate(23 42 30)">
+<path d="M33 10h18l-2 17c-.5 5-3 8-7 8s-6.5-3-7-8z"/>
+<path d="M35 22h14M42 35v18M35 54h14"/>
+<circle cx="42" cy="26" r="1"/>
+</g>
+<path d="M32 3v5M24 3l2 5M40 3l-2 5"/>
+</svg>
+
+<div class="label">Cheers to a good</div>
 <div class="bigyear">2027<span class="gold">.</span></div>
-<div style="width:38px;height:1px;background:#b49a62;margin:24px auto"></div>
+<div class="line"></div>
 <p>May it be a good year for you.<br>In all the little ways that matter.</p>
+<div class="actions"><button class="primary" onclick="replay()">Read again</button></div>
+</div>
 </section>
-
-<footer><span>Made with care.</span><span>December 2026</span></footer>
 </main>
 
+<footer>
+<div class="steps" id="steps"></div>
+<div id="chapter">The beginning</div>
+</footer>
+</div>
+
 <script>
+const scenes=[...document.querySelectorAll('.scene')];
+const chapters=['The beginning','A little note','The letter','The letter','A video message','Three little wishes','Happy Holidays, Gio'];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const app=document.getElementById('app');
+const opening=document.getElementById('opening');
+const steps=document.getElementById('steps');
+const begin=document.getElementById('beginButton');
+const progress=document.getElementById('loadingProgress');
+const loadingLine=document.getElementById('loadingLine');
+const heroIds=['heroTree','heroLabel','heroTitle','heroText'];
+let page=0,timers=[],ready=false;
+
+/* Video source will be added once the actual video is provided. */
+const greetingVideoSource='';
+
+const mainContent=document.getElementById('main');
+const music=document.getElementById('backgroundMusic');
+const musicToggle=document.getElementById('musicToggle');
+let soundtrackStarted=false;
+let musicOptedOut=false;
+music.volume=.28;
+
+function isGreetingPlaying(){
+  const video=document.querySelector('#videoBox video');
+  return Boolean(video && !video.paused && !video.ended);
+}
+
+function syncMusicToggle(){
+  const videoPlaying=isGreetingPlaying();
+  musicToggle.disabled=videoPlaying;
+  musicToggle.textContent=videoPlaying?'Music paused for video':music.paused?'Play music':'Pause music';
+}
+
+function playSoundtrack(){
+  syncMusicToggle();
+  if(!soundtrackStarted || musicOptedOut || isGreetingPlaying()) return;
+  music.play().catch(syncMusicToggle);
+}
+
+function startSoundtrack(){
+  soundtrackStarted=true;
+  musicToggle.hidden=false;
+  playSoundtrack();
+}
+
+function resetSoundtrack(){
+  soundtrackStarted=false;
+  music.pause();
+  music.currentTime=0;
+  musicToggle.hidden=true;
+}
+
+musicToggle.addEventListener('click',()=>{
+  if(music.paused){
+    musicOptedOut=false;
+    playSoundtrack();
+  }else{
+    musicOptedOut=true;
+    music.pause();
+  }
+});
+music.addEventListener('play',syncMusicToggle);
+music.addEventListener('pause',syncMusicToggle);
+
+
+scenes.forEach(()=>{
+const d=document.createElement('span');
+d.className='dot';
+steps.appendChild(d);
+});
+
+function fitScene(){
+const scene=scenes[page];
+const content=scene.querySelector('.content');
+const available=Math.max(0,scene.clientHeight-28);
+const natural=content.offsetHeight;
+if(available>0&&natural>0){
+content.style.setProperty('--fit',Math.min(1,available/natural));
+}
+}
+
+const observer=new ResizeObserver(()=>requestAnimationFrame(fitScene));
+observer.observe(document.getElementById('main'));
+scenes.forEach(s=>observer.observe(s.querySelector('.content')));
+
+function updatePage(n){
+document.querySelectorAll('video').forEach(v=>v.pause());
+scenes.forEach((s,i)=>s.classList.toggle('active',i===n));
+page=n;
+[...steps.children].forEach((d,i)=>{
+d.classList.toggle('current',i===n);
+d.classList.toggle('completed',i<n);
+});
+document.getElementById('chapter').textContent=chapters[n];
+document.getElementById('backEdge').classList.toggle('active',n>0&&ready);
+fitScene();
+requestAnimationFrame(fitScene);
+}
+
+function go(n){
+if(!ready||n<0||n>=scenes.length)return;
+updatePage(n);
+}
+
+function later(fn,t){timers.push(setTimeout(fn,t))}
+
+function replay(){
+resetSoundtrack();
+timers.forEach(clearTimeout);
+timers=[];
+ready=false;
+updatePage(0);
+mainContent.inert=true;
+app.classList.remove('loading');
+opening.classList.remove('hidden');
+begin.classList.remove('ready');
+begin.disabled=true;
+heroIds.forEach(id=>document.getElementById(id).classList.remove('show'));
+progress.classList.remove('hidden');
+loadingLine.classList.remove('running');
+
+const typed=document.getElementById('typed');
+typed.textContent='';
+const text='Hey, Gio...';
+let time=300;
+
+if(reduced){
+typed.textContent=text;
+time=500;
+}else{
+[...text].forEach((c,i)=>{
+time+=i>7?260:145;
+later(()=>typed.textContent+=c,time);
+});
+}
+
+later(()=>{
+app.classList.add('loading');
+opening.classList.add('hidden');
+startSoundtrack();
+loadingLine.classList.add('running');
+document.getElementById('heroTree').classList.add('show');
+later(()=>document.getElementById('heroLabel').classList.add('show'),reduced?0:700);
+later(()=>document.getElementById('heroTitle').classList.add('show'),reduced?0:1300);
+later(()=>document.getElementById('heroText').classList.add('show'),reduced?0:2100);
+
+later(()=>{
+progress.classList.add('hidden');
+later(()=>{
+begin.classList.add('ready');
+begin.disabled=false;
+ready=true;
+mainContent.inert=false;
+app.classList.remove('loading');
+fitScene();
+},reduced?0:450);
+},reduced?500:4000);
+},time+(reduced?200:1250));
+}
+
 function wish(el,i){
 const messages=[
 'May you find peace, even on the busiest days.',
 'May there be more little moments that make you genuinely happy.',
 'May you grow at your own pace and feel proud of the person you are becoming.'
 ];
-document.querySelectorAll('.wish').forEach(x=>x.classList.remove('selected'));
+document.querySelectorAll('.wish').forEach(w=>w.classList.remove('selected'));
 el.classList.add('selected');
-document.getElementById('reveal').textContent=messages[i];
+const r=document.getElementById('reveal');
+r.textContent=messages[i];
+r.classList.remove('pop');
+void r.offsetWidth;
+r.classList.add('pop');
+requestAnimationFrame(fitScene);
 }
-let videoUrl;
-function loadVideo(input){
-if(!input.files.length)return;
-if(videoUrl)URL.revokeObjectURL(videoUrl);
-videoUrl=URL.createObjectURL(input.files[0]);
+
+function playGreeting(){
+if(!greetingVideoSource){
+document.getElementById('videoStatus').textContent='Video greeting will be added in the final version.';
+fitScene();
+return;
+}
 const v=document.createElement('video');
-v.src=videoUrl;
+v.src=greetingVideoSource;
 v.controls=true;
 v.playsInline=true;
+v.preload='auto';
+v.addEventListener('play',()=>{
+  music.pause();
+  syncMusicToggle();
+});
+v.addEventListener('pause',playSoundtrack);
+v.addEventListener('ended',playSoundtrack);
 document.getElementById('videoBox').replaceChildren(v);
+v.play().catch(()=>{});
 }
-for(let i=0;i<25;i++){
-let s=document.createElement('div');
-s.className='snow';
-let size=2+Math.random()*3;
-s.style.cssText=`left:${Math.random()*100}%;width:${size}px;height:${size}px;animation-duration:${12+Math.random()*18}s;animation-delay:-${Math.random()*25}s;${i%5===0?'background:#b49a62':''}`;
-document.body.appendChild(s);
+
+let startX=null,startY=null;
+document.addEventListener('touchstart',e=>{
+if(e.touches.length===1){
+startX=e.touches[0].clientX;
+startY=e.touches[0].clientY;
 }
+},{passive:true});
+document.addEventListener('touchend',e=>{
+if(startX===null)return;
+const dx=e.changedTouches[0].clientX-startX;
+const dy=e.changedTouches[0].clientY-startY;
+if(startX<35&&dx>65&&Math.abs(dy)<55)go(page-1);
+startX=null;
+startY=null;
+},{passive:true});
+document.addEventListener('keydown',e=>{
+if(e.key==='ArrowLeft'&&!['INPUT','VIDEO'].includes(document.activeElement.tagName))go(page-1);
+});
+window.addEventListener('resize',fitScene);
+if(window.visualViewport)window.visualViewport.addEventListener('resize',fitScene);
+
+const snow=document.getElementById('snow');
+for(let i=0;i<42;i++){
+const f=document.createElement('div');
+f.className='flake';
+const size=1.5+Math.random()*3.5;
+const duration=11+Math.random()*18;
+f.style.cssText=`left:${Math.random()*100}%;width:${size}px;height:${size}px;opacity:${.13+Math.random()*.25};--drift:${Math.random()*70-35}px;animation-duration:${duration}s;animation-delay:-${Math.random()*duration}s;${i%7===0?'background:var(--gold)':''}`;
+snow.appendChild(f);
+}
+replay();
 </script>
 </body>
 </html>
