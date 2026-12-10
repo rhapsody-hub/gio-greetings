@@ -425,13 +425,31 @@ function playSoundtrack(){
 }
 
 function startSoundtrack(){
+  if(soundtrackStarted) return;
   soundtrackStarted=true;
-  musicToggle.hidden=false;
   playSoundtrack();
+}
+
+function fadeOpening(){
+  opening.classList.add('hidden');
+  if(reduced){
+    startSoundtrack();
+    return;
+  }
+  function finishFade(){
+    opening.ontransitionend=null;
+    startSoundtrack();
+  }
+  opening.ontransitionend=event=>{
+    if(event.target===opening && event.propertyName==='opacity') finishFade();
+  };
+  // Transition events may be skipped when the browser suspends rendering.
+  later(finishFade,850);
 }
 
 function resetSoundtrack(){
   soundtrackStarted=false;
+  opening.ontransitionend=null;
   music.pause();
   music.currentTime=0;
   musicToggle.hidden=true;
@@ -447,6 +465,11 @@ musicToggle.addEventListener('click',()=>{
   }
 });
 music.addEventListener('play',syncMusicToggle);
+music.addEventListener('playing',()=>{
+  if(!soundtrackStarted) return;
+  musicToggle.hidden=false;
+  syncMusicToggle();
+});
 music.addEventListener('pause',syncMusicToggle);
 
 
@@ -523,8 +546,7 @@ later(()=>typed.textContent+=c,time);
 
 later(()=>{
 app.classList.add('loading');
-opening.classList.add('hidden');
-startSoundtrack();
+fadeOpening();
 loadingLine.classList.add('running');
 document.getElementById('heroTree').classList.add('show');
 later(()=>document.getElementById('heroLabel').classList.add('show'),reduced?0:700);
