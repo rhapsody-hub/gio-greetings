@@ -427,6 +427,7 @@ function playSoundtrack(){
 function startSoundtrack(){
   if(soundtrackStarted) return;
   soundtrackStarted=true;
+  musicToggle.hidden=false;
   playSoundtrack();
 }
 
@@ -465,11 +466,6 @@ musicToggle.addEventListener('click',()=>{
   }
 });
 music.addEventListener('play',syncMusicToggle);
-music.addEventListener('playing',()=>{
-  if(!soundtrackStarted) return;
-  musicToggle.hidden=false;
-  syncMusicToggle();
-});
 music.addEventListener('pause',syncMusicToggle);
 
 
