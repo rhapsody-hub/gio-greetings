@@ -66,17 +66,44 @@ footer{position:relative;padding:16px 0;border-top:1px solid var(--line);text-al
 #app.loading #heroTree .tree-star{animation:reveal .8s both}
 #app.loading #heroTree .tree-ornaments{animation:reveal .8s 1.8s both}
 @keyframes draw{to{stroke-dashoffset:0}}
-#beginArea{display:grid;place-items:center;height:53px}
-#beginArea>*{grid-area:1/1}
-#loadingProgress{transition:opacity .5s;text-align:center}
-#loadingProgress.hidden{opacity:0;pointer-events:none}
-.loading-line{height:1px;width:105px;background:var(--line);margin:0 auto 12px;overflow:hidden}
-.loading-line i{display:block;width:0;height:100%;background:var(--gold)}
-.loading-line.running i{animation:fill 4s linear forwards}
-@keyframes fill{to{width:100%}}
-.loading-caption{font-size:11px;letter-spacing:1px;color:#9a895f}
-#beginButton{visibility:hidden;opacity:0;transform:translateY(5px);transition:.8s}
+#openingTyping{grid-area:1/1;text-align:center;transition:opacity .65s ease,visibility .65s}
+#opening.awaiting-begin #openingTyping{opacity:0;visibility:hidden;pointer-events:none}
+.typed{min-height:1.25em}
+.loading-line{height:1px;width:clamp(160px,46vw,224px);margin:16px auto 0;background:var(--line);overflow:hidden}
+.loading-line i{display:block;width:100%;height:100%;background:var(--gold);transform:scaleX(var(--typing-progress,0));transform-origin:left}
+.loading-line.running i{animation:typing-fill var(--typing-duration) linear both}
+@keyframes typing-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#beginButton{
+  grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(5px);
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  min-width:190px;min-height:52px;padding:12px 30px;
+  border:1px solid #ddbf839c;border-radius:100px;background:linear-gradient(135deg,#322a20,#211e1a);
+  color:#f0d7a4;font:400 20px/1.2 Georgia,serif;letter-spacing:.15px;
+  box-shadow:inset 0 0 0 3px #191817bf,0 0 18px #ddbf8324;
+  transition:opacity .35s ease,transform .35s ease,border-color .25s ease,box-shadow .25s ease;
+}
 #beginButton.ready{visibility:visible;opacity:1;transform:translateY(0)}
+#beginButton.ready:not(:disabled):hover{
+  transform:translateY(-2px);border-color:#f0d7a4;
+  box-shadow:inset 0 0 0 3px #191817bf,0 0 24px #ddbf8344;
+}
+#beginButton.ready:not(:disabled):active{transform:translateY(0)}
+#beginButton::after{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;
+  box-shadow:0 0 10px rgb(221 191 131 / .28),0 0 26px rgb(221 191 131 / .24);
+  opacity:.35;
+}
+@media(prefers-reduced-motion:no-preference){
+  #beginButton.ready:not(:disabled):not(:hover)::after{animation:begin-glow 3.2s ease-in-out infinite}
+}
+@keyframes begin-glow{0%,100%{opacity:.22}50%{opacity:.92}}
+#beginButton .begin-label{transition:text-shadow .28s ease}
+#beginButton.ready:not(:disabled):is(:hover,:focus-visible) .begin-label{
+  text-shadow:0 0 5px rgb(240 215 164 / .62),0 0 13px rgb(221 191 131 / .38);
+}
+#beginButton .begin-icon{flex:none;width:14px;height:14px;filter:drop-shadow(0 0 3px #ddbf8373)}
+#continueButton{visibility:hidden;opacity:0;transition:opacity .5s ease}
+#continueButton.ready{visibility:visible;opacity:1}
 .envelope{width:112px;height:80px;position:relative;border:1px solid #a9a59b;background:#eeece7;cursor:pointer;transition:.3s;border-radius:3px;margin-bottom:7px}
 .envelope:hover{transform:translateY(-4px)}
 .envelope:before{content:"";position:absolute;left:0;top:0;width:100%;height:63%;background:#f8f7f4;clip-path:polygon(0 0,100% 0,50% 100%)}
@@ -201,7 +228,7 @@ h2,.letter h2{font-size:24px}
   --glow-far:rgb(223 165 76 / .24);
 }
 p{color:var(--muted)}
-.label,.loading-caption{color:var(--gold)}
+.label{color:var(--gold)}
 .primary{background:#d7ba82;border-color:#d7ba82;color:#241e17}
 .primary:hover{background:#ebcf99;border-color:#ebcf99}
 #chapter,#backEdge{color:var(--muted)}
@@ -251,7 +278,16 @@ p{color:var(--muted)}
 </head>
 <body>
 <div id="snow" aria-hidden="true"></div>
-<div id="opening"><div class="typed"><span id="typed"></span><span class="cursor"></span></div></div>
+<div id="opening">
+  <div id="openingTyping">
+    <div class="typed"><span id="typed"></span><span class="cursor"></span></div>
+    <div class="loading-line" id="loadingLine" aria-hidden="true"><i></i></div>
+  </div>
+  <button id="beginButton" type="button" disabled>
+    <svg class="begin-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5c0 3.6 2.9 6.5 6.5 6.5A6.5 6.5 0 0 0 8 14.5 6.5 6.5 0 0 0 1.5 8 6.5 6.5 0 0 0 8 1.5Z" stroke="currentColor" stroke-linejoin="round"/></svg>
+    <span class='begin-label'>Let's begin</span>
+  </button>
+</div>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true">
 <defs>
 <g id="treeStar" fill="none" stroke="#b49a62" stroke-width="1.2"><path d="M40 0v16M32 8h16M35 3l10 10M45 3L35 13"/></g>
@@ -269,7 +305,7 @@ p{color:var(--muted)}
 <header><span><span class="gold">✧</span> DECEMBER NOTES</span><div class="header-details"><button id="musicToggle" class="music-toggle" type="button" hidden>Play music</button><span>2026 — 2027</span></div></header>
 
 <main id="main" inert>
-<section class="scene active">
+<section class="scene active" data-caption="The beginning">
 <div class="content hero-content">
 <div id="heroTree">
 <svg class="tree" viewBox="0 0 80 100"><use class="tree-star" href="#treeStar"/><use class="tree-body" href="#treeBody"/><use class="tree-ornaments" href="#treeOrnaments"/></svg>
@@ -277,24 +313,21 @@ p{color:var(--muted)}
 <div class="label" id="heroLabel">A little year-end greeting</div>
 <h1 id="heroTitle">Merry Christmas<br><i>& Happy New Year<span class="gold">.</span></i></h1>
 <p id="heroText">Before the year comes to an end,<br>there are a few things I'd like to wish you.</p>
-<div class="actions" id="beginArea">
-<div id="loadingProgress"><div class="loading-line" id="loadingLine"><i></i></div><div class="loading-caption">A moment to slow down...</div></div>
-<button class="primary" id="beginButton" onclick="go(1)" disabled>Let's begin</button>
-</div>
+<div class="actions"><button class="primary" id="continueButton" type="button" onclick="go(page+1)" disabled>Continue...</button></div>
 </div>
 </section>
 
-<section class="scene">
+<section class="scene" data-caption="A little note">
 <div class="content envelope-content">
-<button class="envelope" aria-label="Open the letter" onclick="go(2)"><span class="seal">✧</span></button>
+<button class="envelope" aria-label="Open the letter" onclick="go(page+1)"><span class="seal">✧</span></button>
 <div class="label">A short note</div>
 <h2>A few words for you.</h2>
 <p>Nothing fancy.<br>Just something I wanted to say.</p>
-<div class="actions"><button class="primary" onclick="go(2)">Open the letter</button></div>
+<div class="actions"><button class="primary" onclick="go(page+1)">Open the letter</button></div>
 </div>
 </section>
 
-<section class="scene">
+<section class="scene" data-caption="The letter">
 <div class="content letter-content">
 <div class="letter">
 <div class="label">December 2026</div>
@@ -303,11 +336,11 @@ p{color:var(--muted)}
 <p>Whatever this year has been like for you, I hope Christmas gives you a little time to rest, enjoy the small things, and be around the people who make you feel at home.</p>
 <div class="gold letter-glow" style="font-size:22px">✧</div>
 </div>
-<div class="actions"><button class="primary" onclick="go(3)">Continue reading</button></div>
+<div class="actions"><button class="primary" onclick="go(page+1)">Continue reading</button></div>
 </div>
 </section>
 
-<section class="scene">
+<section class="scene" data-caption="The letter">
 <div class="content letter-content">
 <div class="letter letter-edge-glow">
 <div class="label">December 2026</div>
@@ -318,11 +351,12 @@ p{color:var(--muted)}
 <p class="letter-signoff" style="font-family:Georgia,serif;font-style:italic">Take care, always.</p>
 <div class="gold" style="font-size:22px">✧</div>
 </div>
-<div class="actions"><button class="primary" onclick="go(4)">Continue</button></div>
+<div class="actions"><button class="primary" onclick="go(page+1)">Continue</button></div>
 </div>
 </section>
 
-<section class="scene">
+<!-- Video chapter is temporarily hidden. Remove this comment wrapper to restore it.
+<section class="scene" data-caption="A video message">
 <div class="content video-content">
 <div class="label">A little something to watch</div>
 <h2>Before the year ends.</h2>
@@ -333,11 +367,12 @@ p{color:var(--muted)}
 </div>
 <p id="videoStatus" class="video-status" aria-live="polite"></p>
 <a class="music-download" href="Quiet%20Christmas.mp3" download="Quiet Christmas.mp3">Download the Background Music<br><span class="music-download-note">(in case you love it)</span></a>
-<div class="actions"><button class="primary" onclick="go(5)">Continue</button></div>
+<div class="actions"><button class="primary" onclick="go(page+1)">Continue</button></div>
 </div>
 </section>
+-->
 
-<section class="scene">
+<section class="scene" data-caption="Three little wishes">
 <div class="content wishes-content">
 <div class="label">For the year ahead</div>
 <h2>Three little wishes.</h2>
@@ -348,11 +383,11 @@ p{color:var(--muted)}
 <button class="wish" onclick="wish(this,2)"><b>❋</b><small>Growth</small></button>
 </div>
 <div id="reveal" aria-live="polite">A few things I hope the new year brings you.</div>
-<div class="actions"><button class="primary" onclick="go(6)">One last thing</button></div>
+<div class="actions"><button class="primary" onclick="go(page+1)">One last thing</button></div>
 </div>
 </section>
 
-<section class="scene">
+<section class="scene" data-caption="Happy Holidays, Gio">
 <div class="content final-content">
 
 <svg class="cheers-icon" viewBox="0 0 64 64" aria-label="Two cheering glasses">
@@ -386,13 +421,13 @@ p{color:var(--muted)}
 
 <script>
 const scenes=[...document.querySelectorAll('.scene')];
-const chapters=['The beginning','A little note','The letter','The letter','A video message','Three little wishes','Happy Holidays, Gio'];
+const chapters=scenes.map(scene=>scene.dataset.caption);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const app=document.getElementById('app');
 const opening=document.getElementById('opening');
 const steps=document.getElementById('steps');
 const begin=document.getElementById('beginButton');
-const progress=document.getElementById('loadingProgress');
+const continueButton=document.getElementById('continueButton');
 const loadingLine=document.getElementById('loadingLine');
 const heroIds=['heroTree','heroLabel','heroTitle','heroText'];
 let page=0,timers=[],ready=false;
@@ -431,26 +466,8 @@ function startSoundtrack(){
   playSoundtrack();
 }
 
-function fadeOpening(){
-  opening.classList.add('hidden');
-  if(reduced){
-    startSoundtrack();
-    return;
-  }
-  function finishFade(){
-    opening.ontransitionend=null;
-    startSoundtrack();
-  }
-  opening.ontransitionend=event=>{
-    if(event.target===opening && event.propertyName==='opacity') finishFade();
-  };
-  // Transition events may be skipped when the browser suspends rendering.
-  later(finishFade,850);
-}
-
 function resetSoundtrack(){
   soundtrackStarted=false;
-  opening.ontransitionend=null;
   music.pause();
   music.currentTime=0;
   musicToggle.hidden=true;
@@ -510,57 +527,80 @@ updatePage(n);
 
 function later(fn,t){timers.push(setTimeout(fn,t))}
 
-function replay(){
-resetSoundtrack();
-timers.forEach(clearTimeout);
-timers=[];
-ready=false;
-updatePage(0);
-mainContent.inert=true;
-app.classList.remove('loading');
-opening.classList.remove('hidden');
-begin.classList.remove('ready');
-begin.disabled=true;
-heroIds.forEach(id=>document.getElementById(id).classList.remove('show'));
-progress.classList.remove('hidden');
-loadingLine.classList.remove('running');
-
-const typed=document.getElementById('typed');
-typed.textContent='';
-const text='Hey, Gio...';
-let time=300;
-
-if(reduced){
-typed.textContent=text;
-time=500;
-}else{
-[...text].forEach((c,i)=>{
-time+=i>7?260:145;
-later(()=>typed.textContent+=c,time);
-});
+function readyToBegin(){
+  opening.classList.add('awaiting-begin');
+  later(()=>{
+    begin.disabled=false;
+    begin.classList.add('ready');
+    begin.focus({preventScroll:true});
+  },reduced?0:650);
 }
 
-later(()=>{
-app.classList.add('loading');
-fadeOpening();
-loadingLine.classList.add('running');
-document.getElementById('heroTree').classList.add('show');
-later(()=>document.getElementById('heroLabel').classList.add('show'),reduced?0:700);
-later(()=>document.getElementById('heroTitle').classList.add('show'),reduced?0:1300);
-later(()=>document.getElementById('heroText').classList.add('show'),reduced?0:2100);
+function startGreeting(){
+  if(begin.disabled) return;
+  begin.disabled=true;
+  musicOptedOut=false;
+  startSoundtrack();
+  app.classList.add('loading');
+  opening.classList.add('hidden');
+  document.getElementById('heroTree').classList.add('show');
+  later(()=>document.getElementById('heroLabel').classList.add('show'),reduced?0:700);
+  later(()=>document.getElementById('heroTitle').classList.add('show'),reduced?0:1300);
+  later(()=>document.getElementById('heroText').classList.add('show'),reduced?0:2100);
+  later(()=>{
+    continueButton.classList.add('ready');
+    continueButton.disabled=false;
+    ready=true;
+    mainContent.inert=false;
+    app.classList.remove('loading');
+    fitScene();
+    continueButton.focus({preventScroll:true});
+  },reduced?0:3300);
+}
+begin.addEventListener('click',startGreeting);
 
-later(()=>{
-progress.classList.add('hidden');
-later(()=>{
-begin.classList.add('ready');
-begin.disabled=false;
-ready=true;
-mainContent.inert=false;
-app.classList.remove('loading');
-fitScene();
-},reduced?0:450);
-},reduced?500:4000);
-},time+(reduced?200:1250));
+function replay(){
+  timers.forEach(clearTimeout);
+  timers=[];
+  resetSoundtrack();
+  ready=false;
+  updatePage(0);
+  mainContent.inert=true;
+  app.classList.remove('loading');
+  opening.classList.remove('hidden','awaiting-begin');
+  begin.classList.remove('ready');
+  begin.disabled=true;
+  continueButton.classList.remove('ready');
+  continueButton.disabled=true;
+  heroIds.forEach(id=>document.getElementById(id).classList.remove('show'));
+
+  const typed=document.getElementById('typed');
+  const greeting='Hey, Gio...';
+  typed.textContent='';
+  loadingLine.classList.remove('running');
+  loadingLine.style.setProperty('--typing-progress',0);
+
+  if(reduced){
+    typed.textContent=greeting;
+    loadingLine.style.setProperty('--typing-progress',1);
+    later(readyToBegin,700);
+    return;
+  }
+
+  const firstLetterTime=445;
+  let time=firstLetterTime;
+  [...greeting].forEach((letter,index)=>{
+    if(index>0) time+=index>7?260:145;
+    later(()=>typed.textContent+=letter,time);
+  });
+  const fadeStart=time+1250;
+  loadingLine.style.setProperty('--typing-duration',(fadeStart-firstLetterTime)+'ms');
+  later(()=>loadingLine.classList.add('running'),firstLetterTime);
+  later(()=>{
+    loadingLine.style.setProperty('--typing-progress',1);
+    loadingLine.classList.remove('running');
+    readyToBegin();
+  },fadeStart);
 }
 
 function wish(el,i){
@@ -622,12 +662,12 @@ window.addEventListener('resize',fitScene);
 if(window.visualViewport)window.visualViewport.addEventListener('resize',fitScene);
 
 const snow=document.getElementById('snow');
-for(let i=0;i<42;i++){
+for(let i=0;i<56;i++){
 const f=document.createElement('div');
 f.className='flake';
-const size=1.5+Math.random()*3.5;
+const size=1.4+Math.random()*2.8;
 const duration=11+Math.random()*18;
-f.style.cssText=`left:${Math.random()*100}%;width:${size}px;height:${size}px;opacity:${.13+Math.random()*.25};--drift:${Math.random()*70-35}px;animation-duration:${duration}s;animation-delay:-${Math.random()*duration}s;${i%7===0?'background:var(--gold)':''}`;
+f.style.cssText=`left:${Math.random()*100}%;width:${size}px;height:${size}px;opacity:${.22+Math.random()*.36};--drift:${Math.random()*70-35}px;animation-duration:${duration}s;animation-delay:-${Math.random()*duration}s;${i%7===0?'background:var(--gold)':''}`;
 snow.appendChild(f);
 }
 replay();
