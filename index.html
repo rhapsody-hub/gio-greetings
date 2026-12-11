@@ -308,6 +308,14 @@ p{color:var(--muted)}
 #finalMusicDownload[hidden]{display:none}
 #finalMusicDownload:is(:hover,:focus-visible){color:#fff1d1;text-shadow:0 0 7px #ddbf8380}
 #finalMusicDownload:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#volumeNote{
+  grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(57px);
+  margin:0 16px;text-align:center;color:var(--gold);
+  font:italic 16px/1.4 Georgia,serif;letter-spacing:.15px;
+  text-shadow:0 0 9px rgb(221 191 131 / .26);
+  transition:opacity .35s ease,visibility .35s;pointer-events:none;
+}
+#beginButton.ready + #volumeNote{visibility:visible;opacity:1}
 </style>
 </head>
 <body>
@@ -317,10 +325,11 @@ p{color:var(--muted)}
     <div class="typed"><span id="typed"></span><span class="cursor"></span></div>
     <div class="loading-line" id="loadingLine" aria-hidden="true"><i></i></div>
   </div>
-  <button id="beginButton" type="button" disabled>
+  <button id="beginButton" type="button" aria-describedby="volumeNote" disabled>
     <svg class="begin-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5c0 3.6 2.9 6.5 6.5 6.5A6.5 6.5 0 0 0 8 14.5 6.5 6.5 0 0 0 1.5 8 6.5 6.5 0 0 0 8 1.5Z" stroke="currentColor" stroke-linejoin="round"/></svg>
     <span class='begin-label'>Let's begin</span>
   </button>
+  <p id="volumeNote">Turn your volume up, okay?</p>
 </div>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true">
 <defs>
