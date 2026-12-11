@@ -274,6 +274,43 @@ p{color:var(--muted)}
   .header-details{gap:6px}
   .music-toggle{padding-inline:5px}
 }
+/* The opening button's gold finish is shared by the chapter controls. */
+.primary,.music-toggle,.wish,.play,#backEdge{
+  border:1px solid #ddbf839c;
+  border-radius:100px;
+  background:linear-gradient(135deg,#322a20,#211e1a);
+  color:#f0d7a4;
+  font-family:Georgia,serif;
+  box-shadow:inset 0 0 0 3px #191817bf,0 0 18px #ddbf8324;
+  transition:color .25s,border-color .25s,box-shadow .25s,text-shadow .28s;
+}
+.primary{font-size:17px;line-height:1.2}
+#continueButton{transition:opacity .5s,color .25s,border-color .25s,box-shadow .25s,text-shadow .28s}
+.primary:not(:disabled):is(:hover,:focus-visible),
+.music-toggle:not(:disabled):is(:hover,:focus-visible),
+.wish:is(:hover,:focus-visible),.play:is(:hover,:focus-visible),#backEdge:is(:hover,:focus-visible){
+  border-color:#f0d7a4;
+  color:#f0d7a4;
+  box-shadow:inset 0 0 0 3px #191817bf,0 0 24px #ddbf8344;
+  text-shadow:0 0 5px rgb(240 215 164 / .62),0 0 13px rgb(221 191 131 / .38);
+}
+.wish.selected{border-color:var(--gold);background:linear-gradient(135deg,#463828,#28221b)}
+#backEdge{left:max(1px,env(safe-area-inset-left));height:48px;padding:0}
+#backEdge svg{width:14px}
+.envelope{border-color:#ddbf839c;box-shadow:0 0 12px #ddbf8330}
+.envelope:is(:hover,:focus-visible){border-color:#f0d7a4;box-shadow:0 0 22px #ddbf8355}
+@media(prefers-reduced-motion:no-preference){
+  .envelope:not(:hover){animation:envelope-glow 3.2s ease-in-out infinite}
+}
+@keyframes envelope-glow{
+  0%,100%{box-shadow:0 0 8px #ddbf8325,0 0 17px #ddbf8314}
+  50%{box-shadow:0 0 12px #ddbf8354,0 0 26px #ddbf833d}
+}
+.holiday-glow{text-shadow:0 0 5px rgb(240 215 164 / .63),0 0 15px rgb(221 191 131 / .43)}
+#finalMusicDownload{display:inline-block;color:var(--gold);font-size:11px;line-height:16px;letter-spacing:.45px;text-underline-offset:3px}
+#finalMusicDownload[hidden]{display:none}
+#finalMusicDownload:is(:hover,:focus-visible){color:#fff1d1;text-shadow:0 0 7px #ddbf8380}
+#finalMusicDownload:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -320,10 +357,9 @@ p{color:var(--muted)}
 <section class="scene" data-caption="A little note">
 <div class="content envelope-content">
 <button class="envelope" aria-label="Open the letter" onclick="go(page+1)"><span class="seal">✧</span></button>
-<div class="label">A short note</div>
+<div class="label">Click the letter to open it</div>
 <h2>A few words for you.</h2>
 <p>Nothing fancy.<br>Just something I wanted to say.</p>
-<div class="actions"><button class="primary" onclick="go(page+1)">Open the letter</button></div>
 </div>
 </section>
 
@@ -404,7 +440,7 @@ p{color:var(--muted)}
 <path d="M32 3v5M24 3l2 5M40 3l-2 5"/>
 </svg>
 
-<div class="label">Cheers to a good</div>
+<div class="label holiday-glow">HAPPY HOLIDAYS, GIO</div>
 <div class="bigyear">2027<span class="gold">.</span></div>
 <div class="line"></div>
 <p>May it be a good year for you.<br>In all the little ways that matter.</p>
@@ -416,6 +452,7 @@ p{color:var(--muted)}
 <footer>
 <div class="steps" id="steps"></div>
 <div id="chapter">The beginning</div>
+<a id="finalMusicDownload" href="Quiet%20Christmas.mp3" download="Quiet Christmas.mp3" hidden>Click here to download the music if you love it</a>
 </footer>
 </div>
 
@@ -426,6 +463,8 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const app=document.getElementById('app');
 const opening=document.getElementById('opening');
 const steps=document.getElementById('steps');
+const chapterCaption=document.getElementById('chapter');
+const finalMusicDownload=document.getElementById('finalMusicDownload');
 const begin=document.getElementById('beginButton');
 const continueButton=document.getElementById('continueButton');
 const loadingLine=document.getElementById('loadingLine');
@@ -514,7 +553,10 @@ page=n;
 d.classList.toggle('current',i===n);
 d.classList.toggle('completed',i<n);
 });
-document.getElementById('chapter').textContent=chapters[n];
+const finalChapter=n===scenes.length-1;
+chapterCaption.textContent=chapters[n];
+chapterCaption.hidden=finalChapter;
+finalMusicDownload.hidden=!finalChapter;
 document.getElementById('backEdge').classList.toggle('active',n>0&&ready);
 fitScene();
 requestAnimationFrame(fitScene);
